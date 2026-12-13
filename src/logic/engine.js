@@ -21,6 +21,7 @@ export { nextTop, nextBackoff, nextAccInfo, workMax, stalled, baseMax, maxUnknow
 export { pullPlan, planFor, newDraft } from "./draft.js";
 export { fingerInfo, limitTargets, projectMap } from "./climb.js";
 export { nextWrist, nextHand } from "./wrist.js";
+export { nextTendon } from "./tendon.js";
 export { suggestion, gates, floorCheck } from "./week.js";
 export { fatigue, planStatus, findPRs, e1Series } from "./status.js";
 export { progView, cleanSets, deriveRow, ensureSL, setClean } from "./sets.js";

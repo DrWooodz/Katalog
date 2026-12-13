@@ -12,6 +12,8 @@ import { wLabel } from "../logic/sets.js";
 import { bwSeries, fatigue, planStatus } from "../logic/status.js";
 import { floorCheck, gates, suggestion, week } from "../logic/week.js";
 import { nextHand, nextWrist } from "../logic/wrist.js";
+import { TENDON_EX, nextTendon } from "../logic/tendon.js";
+import { TENDON } from "../data/rules.js";
 import { liveOn } from "../ui/live.js";
 import { beltText, loadPlates, plateChips, plateHTML } from "../ui/plates.js";
 import { skinText } from "../ui/skins.js";
@@ -74,6 +76,8 @@ export function vToday(){
   h += '<div class="tg" style="--tc:var(--t-light)"><div class="k">Max hangs A · '+(p.edge||20)+'mm · 10 s</div><div class="v">'+(fi.a>=0?'+':'')+fi.a+' lb × '+fi.ha+'</div><div class="s">'+esc(beltText(fi.a).replace(/^ · /,'').replace(/^./,c=>c.toUpperCase()))+'</div><div class="s">Hangs B '+(fi.b>=0?'+':'')+fi.b+' lb × '+fi.hb+' · '+esc(fi.why)+(fi.ramp?' · ramp-in: 1/week':'')+'</div>'+(fi.testDue?'<div class="s" style="color:var(--warn)">Retest your 10 s max this week</div>':'')+'</div>';
   const nw = nextWrist(), nh = nextHand();
   h += '<div class="tg" style="--tc:var(--t-ohp)"><div class="k">Wrist block · phase '+nw.phase+' '+esc(WRIST_PHASES[nw.phase].name)+'</div><div class="v">Ext '+nw.ext+' · Flex '+nw.flex+' lb</div><div class="s">'+esc(nw.why)+'</div>'+(nw.advance?'<div class="s" style="color:var(--ok)">Ready for phase '+nw.advance+'</div>':'')+(nw.painFlag?'<div class="s" style="color:var(--warn)">'+esc(nw.painFlag)+'</div>':'')+'</div>';
+  const nt = nextTendon();
+  h += '<div class="tg" style="--tc:var(--t-other)"><div class="k">Tendon block · '+(deloadOn()?TENDON.deloadSets:TENDON.sets)+'×'+TENDON.reps+' × '+TENDON.hold+' s holds</div><div class="v">'+(TENDON_EX.every(e=>nt.ex[e.k].w==="") ? 'Find your loads' : TENDON_EX.map(e=>e.short+' '+(nt.ex[e.k].w===""?'?':nt.ex[e.k].w)).join(' · ')+' lb')+'</div><div class="s">'+esc(nt.target.why)+'</div>'+(nt.painFlag?'<div class="s" style="color:var(--warn)">'+esc(nt.painFlag)+'</div>':'')+'</div>';
   h += '<div class="tg" style="--tc:var(--t-squat)"><div class="k">Handstands</div><div class="v">L'+nh.level+' '+esc(HS_LEVELS[nh.level].name)+'</div><div class="s">'+esc(HS_LEVELS[nh.level].rx)+'</div><div class="s">'+esc(nh.why)+'</div></div>';
   h += '</div></div>';
   h += '<div class="panel"><h2>Last 7 days</h2><div class="meters">'+W.map(w=>'<div class="meter"><span class="lab">'+w.lab+'</span><span class="val">'+w.v+' <small>/ '+w.t+'</small></span><div class="bar"><i style="width:'+Math.min(100,Math.round(w.v/w.max*100))+'%"></i></div></div>').join("")+'</div></div>';

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as E from "../src/logic/engine.js";
 import { deriveRow } from "../src/logic/sets.js";
-import { BACKOFF, HANG, HANGS, JUMP, PULL_BW, PULLING, REENTRY, TOP, WRIST } from "../src/data/rules.js";
+import { BACKOFF, HANG, HANGS, JUMP, PULL_BW, PULLING, REENTRY, TENDON, TOP, WRIST } from "../src/data/rules.js";
 
 const NO25 = [45, 35, 25, 15, 10, 5], WITH25 = [45, 35, 25, 15, 10, 5, 2.5];
 let n = 0;
@@ -112,4 +112,16 @@ test("plan days: bench waits 2 days after bench; the floor counts this week's se
   assert.equal(g.wait, 1);
   const f = run(log, "2026-11-03", () => E.floorCheck());
   assert.deepEqual(f.map(x => x.v), [1, 0, 0, 1]);
+});
+
+test("tendon block: ramp-in sessions hold the load; after the ramp, all sets at rpeUp or easier earn one step; rpeDown or pain above painDown drops one", () => {
+  const T = (date, w, sets, rpe, pain) => S(date, "bench", [], {tb: {done: true, ex: {lock: {w, sets, rpe}}, pain: pain ?? ""}});
+  const ramp = [T("2026-11-02", 20, TENDON.sets, TENDON.rpeUp)];
+  assert.equal(run(ramp, "2026-11-05", () => E.nextTendon()).ex.lock.w, 20);
+  assert.equal(run(ramp, "2026-11-05", () => E.nextTendon()).target.hi, TENDON.rampRpe);
+  const past = d => Array.from({length: TENDON.rampSessions - 1}, (_, i) => T("2026-10-" + (10 + i), 20, TENDON.sets, 8)).concat([d]);
+  assert.equal(run(past(T("2026-11-02", 20, TENDON.sets, TENDON.rpeUp)), "2026-11-05", () => E.nextTendon()).ex.lock.w, 25);
+  assert.equal(run(past(T("2026-11-02", 20, TENDON.sets - 1, TENDON.rpeUp)), "2026-11-05", () => E.nextTendon()).ex.lock.w, 20);
+  assert.equal(run(past(T("2026-11-02", 20, TENDON.sets, TENDON.rpeDown)), "2026-11-05", () => E.nextTendon()).ex.lock.w, 15);
+  assert.equal(run(past(T("2026-11-02", 20, TENDON.sets, 8, TENDON.painDown + 1)), "2026-11-05", () => E.nextTendon()).ex.lock.w, 15);
 });

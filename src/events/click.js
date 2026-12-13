@@ -7,6 +7,8 @@ import { newDraft, planFor } from "../logic/draft.js";
 import { deriveRow, ensureSL, mkSets, r1, stampPlan } from "../logic/sets.js";
 import { findPRs } from "../logic/status.js";
 import { newHand, newWrist } from "../logic/wrist.js";
+import { TENDON_EX, newTendon } from "../logic/tendon.js";
+import { TENDON } from "../data/rules.js";
 import { deleteSession, saveProfile, saveSession } from "../store/store.js";
 import { copyBackup, restoreText, saveBackup } from "./backup.js";
 import { hangDone, readForm } from "../tabs/log-form.js";
@@ -101,6 +103,20 @@ document.addEventListener("click", async e=>{
     }
     runTimer("Iso pulses", ph);
   }
+  else if (act==="tset"){
+    readForm(); const k = a.dataset.k, tb = S.draft.tb, e = TENDON_EX.find(x=>x.k===k); if (!tb || !e) return;
+    const planned = tb.planSets || TENDON.sets, ph = [{name:"Get ready · "+e.name, s:5, kind:"ready", count:true}];
+    for (let r=1; r<=TENDON.reps; r++){
+      ph.push({name:"Hold "+r+"/"+TENDON.reps, s:TENDON.hold, kind:"work", onEnd: r===TENDON.reps ? ()=>{
+        if (!S.draft || !S.draft.tb) return; const x = S.draft.tb.ex[k];
+        x.sets = (+x.sets||0)+1; logEvent("tendon", {k, w:x.w}); saveDraft();
+        const el = document.querySelector('[data-te="'+k+'"][data-tk="sets"]'); if (el) el.value = x.sets;
+      } : null});
+      if (r<TENDON.reps) ph.push({name:"Relax", s:TENDON.relax, kind:"rest"});
+    }
+    if ((+(tb.ex[k]||{}).sets||0)+1 < planned) ph.push({name:"Rest · "+e.name, s:TENDON.setRest, kind:"rest", count:true});
+    runTimer("Tendon hold", ph);
+  }
   else if (act==="hshold"){
     readForm();
     startSW("Handstand hold", sec=>{
@@ -154,7 +170,7 @@ document.addEventListener("click", async e=>{
     catch(err){ a.disabled = false; }
   }
   else if (act==="edit"){ const s = S.sessions.find(x=>x.id===a.dataset.id); if (s){ undoReset(); S.saveCheck = null; S.draft = JSON.parse(JSON.stringify(s)); (S.draft.lifts||[]).forEach(l=>{ ensureSL(l, true); deriveRow(l); }); if(!S.draft.climb) S.draft.climb={on:false}; S.draft.climb = Object.assign({on:false,send:"",tried:"",attempts:"",problems:"",list:[],stop:""}, S.draft.climb); if (S.draft.type==="limit" && S.draft.climb.on && !S.draft.climb.list.length) S.draft.climb.list.push(newProb()); S.draft.fingers = Object.assign({done:false,edge:S.profile.edge||20,added:0,secs:10,hangs:5,clean:false}, S.draft.fingers||{}); S.draft.lifts = S.draft.lifts||[];
-    S.draft.wb = Object.assign(newWrist(!!s.wrist), s.wb||{}); S.draft.hs = Object.assign(newHand(!!s.handstand), s.hs||{}); if (S.draft.wristPain==null) S.draft.wristPain = "";
+    S.draft.wb = Object.assign(newWrist(!!s.wrist), s.wb||{}); S.draft.hs = Object.assign(newHand(!!s.handstand), s.hs||{}); S.draft.tb = Object.assign(newTendon(false), s.tb||{}); if (S.draft.wristPain==null) S.draft.wristPain = "";
     setTab("log"); } }
   else if (act==="del"){
     const id = a.dataset.id;

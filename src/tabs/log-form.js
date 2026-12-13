@@ -39,6 +39,11 @@ export function readForm(){
     d.wb.iso = v("f-iso"); d.wb.dev = v("f-dev"); d.wb.rocks = v("f-rocks");
     if (v("f-leans")!==undefined) d.wb.leans = num(v("f-leans"));
   }
+  if (v("f-tbdone")!==undefined && d.tb){
+    d.tb.done = v("f-tbdone");
+    document.querySelectorAll("[data-tk]").forEach(el=>{ const x = d.tb.ex[el.dataset.te]; if (x) x[el.dataset.tk] = num(el.value)==null ? "" : num(el.value); });
+    if (v("f-tpain")!==undefined){ const p = num(v("f-tpain")); d.tb.pain = p==null ? "" : Math.max(0, Math.min(10, p)); }
+  }
   if (v("f-hsdone")!==undefined) d.hs.done = v("f-hsdone");
   if (v("f-hslevel")!==undefined){ d.hs.level = +v("f-hslevel"); d.hs.best = num(v("f-hsb")); d.hs.time = num(v("f-hst")); d.hs.tries = num(v("f-hsa")); }
   if (v("f-wpain")!==undefined){ const p = num(v("f-wpain")); d.wristPain = p==null ? "" : Math.max(0, Math.min(10, p)); }

@@ -3,7 +3,7 @@ import { S, daysAgo, inRef, isFinger, lastWhere, liftName, refDay } from "../cor
 import { dnStr, mondayN } from "../core/util.js";
 import { FLOOR, PDAY } from "../data/plans.js";
 import { MAIN, TYPES } from "../data/types.js";
-import { GAPS } from "../data/rules.js";
+import { GAPS, TENDON } from "../data/rules.js";
 import { curPlan, planDayIds, planDayList } from "./plan.js";
 import { workMax } from "./progression.js";
 import { workSets } from "./sets.js";
@@ -79,6 +79,7 @@ export function week(){
     {lab:"Limit bouldering", v:w.filter(s=>s.type==="limit").length, t:"1", max:1},
     {lab:"Heavy lift days", v:w.filter(s=>(s.lifts||[]).some(l=>MAIN[l.lift] && l.role==="top")).length, t:String(nl), max:Math.max(1,nl)},
     {lab:"Wrist block", v:w.filter(s=>s.wrist || (s.wb && s.wb.done)).length, t:"2", max:2},
+    {lab:"Tendon block", v:w.filter(s=>s.tb && s.tb.done).length, t:String(TENDON.perWeek), max:TENDON.perWeek},
     {lab:"Handstand sessions", v:w.filter(s=>s.handstand || (s.hs && s.hs.done)).length, t:nh+"+", max:Math.max(1,nh)}
   ].concat(P.emphasis.filter(k=>MAIN[liftName(k)]).map(k=>({lab:TYPES[k].short+" sets ≥80%", v:heavySets(k,7), t:"3–6", max:6})));
 }

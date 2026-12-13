@@ -1,7 +1,8 @@
 /* Method tab cards: prescription, progression, back-off rules and evidence. Numbers come from rules.js. */
 import { HS_LEVELS, WRIST_PHASES } from "./plans.js";
 import { DEFAULT_PROFILE } from "./types.js";
-import { ACC_PLAN, BACKOFF, BO_REPS, DELOAD, GAPS, HAND, HANG, HANGS, JUMP, MAINT, PULL_BW, PULLING as PG, REENTRY, SOLID, TOP, TOP_REPS_MAX, WRIST, pct, pctOff } from "./rules.js";
+import { ACC_PLAN, BACKOFF, BO_REPS, DELOAD, GAPS, HAND, HANG, HANGS, JUMP, MAINT, PULL_BW, PULLING as PG, REENTRY, SOLID, TOP, TOP_REPS_MAX, TENDON, WRIST, pct, pctOff } from "./rules.js";
+import { TENDON_EX } from "../logic/tendon.js";
 const FL = DEFAULT_PROFILE.floors, RDL = ACC_PLAN["RDL"], LUB = ACC_PLAN["Legs-up bench"];
 
 export const PLAYBOOK = [
@@ -79,6 +80,18 @@ export const PLAYBOOK = [
    {g:"mech",x:"Short sessions with long gaps match how connective tissue responds in lab models.",r:["baar"]},
    {g:"obs",x:"In 321 adult handstand practitioners, 57% reported chronic wrist pain, and weekly training hours were not associated with it. The authors point to intensity and mechanics instead, which supports building wrist capacity rather than just practising more.",r:["mar"]},
    {g:"conv",x:"The phase structure, advance criteria and pain thresholds are rehab and coaching convention, not tested values."}]},
+ {id:"tendon", title:"Tendon block", c:"var(--t-other)",
+  purpose:"Make the elbow and shoulder tendons stiffer and stronger, so they keep up with muscle gained from lifting and climbing. Heavy isometric holds load the tendon hard with little fatigue.",
+  rx:TENDON_EX.map(e=>e.name+": "+e.how).concat([TENDON.sets+" sets × "+TENDON.reps+" holds, each "+TENDON.hold+" s on and "+TENDON.relax+" s off, about "+TENDON.setRest+" s between sets. About 10 minutes in all", "Effort "+TENDON.rpeLo+"–"+TENDON.rpeHi+"/10 for each 3 s hold: near max, never held to failure. The first "+TENDON.rampSessions+" sessions and deload weeks aim at "+TENDON.rampRpe+"/10 ("+TENDON.deloadSets+" sets when deloading)", "About "+TENDON.perWeek+"×/week. Best as its own short session 6 h or more away from climbing or lifting; straight after a lift day is fine when that day wasn't hard on the elbows", "Optional: 15 g gelatin with vitamin C about an hour before"]),
+  prog:"Load goes up one step ("+TENDON_EX.map(e=>e.step+" lb "+e.short.toLowerCase()).join(", ")+") once you finish all "+TENDON.sets+" sets with the hardest hold at "+TENDON.rpeUp+"/10 or easier. A "+TENDON.rpeDown+"/10 hold takes it one step down. Holds longer than 3 s or taken to failure are lighter by definition, so they are not the stimulus here.",
+  stop:"Pain 3–5/10 that settles by the next morning: keep the load. Above "+TENDON.painDown+"/10, or sore the next day: one step down and skip the next session. A tendon that is already painful does better with longer, moderate holds (about 5 × 45 s) until it calms.",
+  why:[
+   {g:"mech",x:"The Berlin group's tendon protocol is five sets of four contractions at about 90% of max, each held about 3 s. High strain held for a few seconds is what drives tendon stiffness and size.",r:["ara","bohm"]},
+   {g:"trial",x:"With 2.5–5 sessions a week and 3–5 min of total high-strain loading, how the sessions were spread and the total volume mattered little; most gains came in the first 8 weeks.",r:["tsai"]},
+   {g:"mech",x:"Connective tissue stops responding after about 10 minutes of loading and needs about 6 hours to respond again, which is why the block is short and best kept apart from other sessions.",r:["baar"]},
+   {g:"trial",x:"15 g of vitamin C-enriched gelatin an hour before short bouts of exercise doubled a blood marker of collagen synthesis in a small crossover trial of 8 men.",r:["shaw"]},
+   {g:"mech",x:"Muscle can outgrow its tendon, raising tendon strain. That mismatch is proposed as a tendinopathy risk.",r:["mer"]},
+   {g:"conv",x:"Most of this evidence is from the Achilles and patellar tendons. Applying it to the elbow and shoulder, and the exercise choice, is reasoning from those studies plus climbing-rehab convention."}]},
  {id:"hand", title:"Handstands", c:"var(--t-squat)",
   purpose:"Learn the balance skill while the wrists build up to bearing full bodyweight.",
   rx:["Foundation: short practice on the bench-volume day; add 2–4 more 5–10 min sessions whenever convenient, right after the warmup while fresh","Levels: "+Object.keys(HS_LEVELS).map(k=>k+" "+HS_LEVELS[k].name+" ("+HS_LEVELS[k].rx+")").join("; "),"Cue: correct balance through finger and heel-of-hand pressure, not by bending at the hips","Skip on days the wrists or shoulders are sore from heavy pressing"],

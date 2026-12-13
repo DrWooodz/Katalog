@@ -9,6 +9,8 @@ import { deriveRow, ensureSL, r1, rowSum, setClean, stampPlan, sumCls, wLabel } 
 import { bwAt } from "../logic/status.js";
 import { suggestion } from "../logic/week.js";
 import { newHand, newWrist, nextHand, nextWrist } from "../logic/wrist.js";
+import { tendonPanel } from "./tendon.js";
+import { newTendon } from "../logic/tendon.js";
 import { limitPanel } from "./limit.js";
 import { UNDO, liveOn, restFor } from "../ui/live.js";
 import { plateHTML, ratioText } from "../ui/plates.js";
@@ -31,7 +33,7 @@ export function holdsText(hs){ const H = hs.holds || []; return H.length ? "Hold
 export function vLog(){
   if (!S.draft) S.draft = newDraft(suggestion().type, suggestion().fingers);
   const d = S.draft, editing = S.sessions.some(s=>s.id===d.id);
-  if (!d.wb) d.wb = newWrist(false); if (!d.hs) d.hs = newHand(false); if (!d.climb) d.climb = {on:false}; if (!d.lifts) d.lifts = []; if (!d.fingers) d.fingers = {done:false, edge:20, added:0, secs:10, hangs:5};
+  if (!d.wb) d.wb = newWrist(false); if (!d.tb) d.tb = newTendon(false); if (!d.hs) d.hs = newHand(false); if (!d.climb) d.climb = {on:false}; if (!d.lifts) d.lifts = []; if (!d.fingers) d.fingers = {done:false, edge:20, added:0, secs:10, hangs:5};
   const o = S.profile.oneRM;
   let h = liveHTML(d)+'<div class="panel"><h2>'+(editing?'Edit session':'New session')+'</h2><div class="typepick">'+
     Object.keys(TYPES).map(k=>'<button data-act="type" data-type="'+k+'" style="--tc:'+TYPES[k].c+'" aria-pressed="'+(d.type===k)+'">'+esc(TYPES[k].label)+'</button>').join("")+'</div>'+
@@ -114,6 +116,7 @@ export function vLog(){
       '<div class="row"><button class="btn small" data-act="wset" data-k="ext">+ Extension set</button><button class="btn small" data-act="wset" data-k="flex">+ Flexion set</button><button class="btn small primary" data-act="isotimer">Iso pulse timer</button></div>';
   }
   h += '</div>';
+  h += tendonPanel(d);
   // handstands
   const hs = d.hs, nh = nextHand();
   h += '<div class="panel"><div class="spread"><h2>Handstands</h2><label class="check"><input type="checkbox" id="f-hsdone"'+(hs.done?' checked':'')+'> Practised</label></div>';

@@ -4,6 +4,8 @@ import { esc, fmtDate, num } from "../core/util.js";
 import { HS_LEVELS } from "../data/plans.js";
 import { BARBELL_LIFTS, PROGRESS, TYPES } from "../data/types.js";
 import { fmtSets } from "../logic/sets.js";
+import { TENDON } from "../data/rules.js";
+import { TENDON_EX } from "../logic/tendon.js";
 import { plateHTML } from "../ui/plates.js";
 import { typeTag } from "../ui/render.js";
 
@@ -33,6 +35,10 @@ export function summary(s){
     if (w.leans) parts.push("lean "+w.leans+" s");
     out.push("Wrist P"+(w.phase||1)+": "+parts.join(", "));
   } else if (s.wrist) ex.push("wrist block");
+  if (s.tb && s.tb.done){
+    const parts = TENDON_EX.map(e=>{ const x = (s.tb.ex||{})[e.k]; return x && num(x.sets) ? e.short.toLowerCase()+" "+(x.w===""||x.w==null?"?":x.w)+" lb "+x.sets+"×"+TENDON.reps+(num(x.rpe)!=null?" @"+x.rpe:"") : ""; }).filter(Boolean);
+    out.push("Tendon: "+(parts.join(", ")||"logged")+(num(s.tb.pain)!=null?" · pain "+s.tb.pain+"/10":""));
+  }
   if (s.hs && s.hs.done){
     out.push("Handstand L"+(s.hs.level||1)+" "+HS_LEVELS[s.hs.level||1].name.toLowerCase()+(s.hs.best?": best "+s.hs.best+" s":"")+(s.hs.time?", "+s.hs.time+" s total":""));
   } else if (s.handstand) ex.push("handstands");

@@ -23,7 +23,7 @@ document.addEventListener("change", e=>{
       /* a new date means a new plan: re-plan the sets you haven't done yet */
       d.lifts.forEach(l=>{ ensureSL(l); const p = planFor(l, d); if (!p) return; const done = l.sl.filter(x=>x.st); stampPlan(l, p); if (done.length) return; l.sl = mkSets(p.w, p.reps, p.sets, true); deriveRow(l); });
       saveDraft(); render(); }
-    else if (["f-fdone","f-con","f-wbdone","f-hsdone","f-wbphase","f-hslevel"].includes(t.id) || (t.dataset && (t.dataset.pk==="grade"||t.dataset.pk==="prog"))){ readForm(); render(); }
+    else if (["f-fdone","f-con","f-wbdone","f-tbdone","f-hsdone","f-wbphase","f-hslevel"].includes(t.id) || (t.dataset && (t.dataset.pk==="grade"||t.dataset.pk==="prog"))){ readForm(); render(); }
     else if (t.dataset && t.dataset.sk){ undoPush(); const r = t.closest(".liftrow"), sr = t.closest(".setrow"), l = r && S.draft.lifts[+r.dataset.i];
       if (l && sr){ ensureSL(l); const j = +sr.dataset.s, x = l.sl[j], old = x ? r1(x[t.dataset.sk]) : 0;
         readForm();

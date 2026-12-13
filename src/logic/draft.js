@@ -11,6 +11,7 @@ import { mkSets, r1, rowsOf, stampPlan, wLabel } from "./sets.js";
 import { bwAt } from "./status.js";
 import { doneDayIds } from "./week.js";
 import { newHand, newWrist } from "./wrist.js";
+import { newTendon } from "./tendon.js";
 
 /* ---- pulling: weighted pull-up (heavy), fast pull-up (power intent), bent-over row ----
    No microloading. Weight is ADDED load (0 = bodyweight).
@@ -118,6 +119,7 @@ export function newDraft(type, fingers, base, dayId){
     climb:{on:climbs, send:"", tried:"", attempts:"", problems:"", list: type==="limit" ? [newProb()] : [], stop:""},
     wb: Object.assign(newWrist(false), {plan: sp ? sp.wrist : (type==="bench"||type==="dead"||type==="squat"||type==="ohp")}),
     hs: Object.assign(newHand(false), {plan: sp ? sp.hs : type==="light"}),
+    tb: Object.assign(newTendon(false), {plan: type!=="limit"}),
     wristPain:"", wrist:false, handstand:false, bw:"", notes:""
   };
   if (sp) out.day = sp.id;

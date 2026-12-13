@@ -29,6 +29,10 @@ export const HANGS = {lo:4, hi:6};
 export const HANG = {secs:10, bPct:0.8, returnGapDays:10, testEveryDays:42};
 /* wrist block curls: reps first, then one dumbbell step; pain limits (0-10) */
 export const WRIST = {step:5, painUp:2, painDown:5, stepDownPct:0.8, top:{1:12, 2:10, 3:10}, sets:{1:3, 2:4, 3:4}, advanceSessions:6, calmSessions:3, leanSecs:30};
+/* tendon block: heavy isometric holds (Arampatzis protocol: ~90% effort, 3 s on / 3 s off, 5×4); effort is 0-10 for a
+   3 s hold. Load goes up a step when every set was done at rpeUp or easier, down at rpeDown or pain above painDown.
+   The first rampSessions sessions (and deload weeks) aim at rampRpe instead of the full rpeLo-rpeHi range. */
+export const TENDON = {sets:5, reps:4, hold:3, relax:3, setRest:90, rpeLo:8, rpeHi:9, rpeUp:7, rpeDown:10, rampRpe:7, rampSessions:3, painUp:2, painDown:5, deloadSets:3, perWeek:3};
 /* handstands: move up after meeting the level's criterion in 2 of the last 3, with wrist pain at most painOk; drop at painDrop */
 export const HAND = {need:2, of:3, painOk:3, painDrop:4};
 /* days between plan days of a kind */

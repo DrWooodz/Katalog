@@ -3,7 +3,7 @@
      (stale-while-revalidate), so a new deploy reaches the phone on the launch after next without any version bump.
    - Pose model (pose/*, 16 MB) and CDN files (TensorFlow.js, Google Fonts): cached the first time they are used.
    SHELL must list every file under src/, css/ and icons/; test/sw.test.js fails if it doesn't. */
-const VERSION = "2026-11-06.4";
+const VERSION = "2026-12-12.1";
 const SHELL_CACHE = "katalog-shell-" + VERSION;
 const RUNTIME = "katalog-runtime-1";
 const SHELL = [
@@ -16,10 +16,10 @@ const SHELL = [
   "src/events/backup.js", "src/events/change.js", "src/events/click.js",
   "src/frozen/film.js", "src/frozen/sim-bridge.js", "src/frozen/sim-log.js", "src/frozen/sim.js", "src/frozen/stats-model.js",
   "src/logic/climb.js", "src/logic/draft.js", "src/logic/engine.js", "src/logic/plan.js", "src/logic/profile.js", "src/logic/progression.js", "src/logic/sets.js",
-  "src/logic/status.js", "src/logic/week.js", "src/logic/wrist.js",
+  "src/logic/status.js", "src/logic/tendon.js", "src/logic/week.js", "src/logic/wrist.js",
   "src/store/db.js", "src/store/store.js",
   "src/tabs/history.js", "src/tabs/limit.js", "src/tabs/log-form.js", "src/tabs/log.js", "src/tabs/method.js",
-  "src/tabs/plan.js", "src/tabs/setup.js", "src/tabs/stats.js", "src/tabs/today.js",
+  "src/tabs/plan.js", "src/tabs/setup.js", "src/tabs/stats.js", "src/tabs/tendon.js", "src/tabs/today.js",
   "src/ui/charts.js", "src/ui/live.js", "src/ui/plates.js", "src/ui/render.js", "src/ui/skins.js", "src/ui/tips.js"
 ];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
